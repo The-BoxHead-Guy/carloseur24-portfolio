@@ -1,4 +1,4 @@
-# The Boxhead Guy — Portfolio
+# Portfolio
 
 ## Project rules
 
