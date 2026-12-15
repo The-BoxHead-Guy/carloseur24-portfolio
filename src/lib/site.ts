@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://masteraless.com";
+const DEFAULT_SITE_URL = "https://example.invalid";
 
 /**
  * Resolve the public origin. The trailing slash is stripped so callers can
