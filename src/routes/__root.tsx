@@ -78,18 +78,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jhon Alessandro — Architect & Systems Engineer" },
+      { title: "Portfolio" },
       {
         name: "description",
-        content:
-          "Portfolio of Jhon Alessandro: resilient backends, multi-tenant SaaS and emergency response infrastructure.",
+        content: "Portfolio site.",
       },
-      { name: "author", content: "Jhon Alessandro" },
-      { property: "og:title", content: "Jhon Alessandro — Architect & Systems Engineer" },
+      { property: "og:title", content: "Portfolio" },
       {
         property: "og:description",
-        content:
-          "Portfolio of Jhon Alessandro: resilient backends, multi-tenant SaaS and emergency response infrastructure.",
+        content: "Portfolio site.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -99,8 +96,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       {
         rel: "preload",
         href: "/fonts/newsreader-400.woff2",
