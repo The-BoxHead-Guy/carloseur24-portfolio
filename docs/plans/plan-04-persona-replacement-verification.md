@@ -27,3 +27,9 @@ Assumptions:
 - [ ] Fetch production `/`, `/stack`, `/sitemap.xml`, `/robots.txt`, and `/llms.txt`; verify every canonical, `og:url`, `og:image`, and sitemap entry uses `https://carlosuzt.com` (never a preview URL), responses have correct status/content types, metadata/OG/Twitter/descriptions/JSON-LD/llms/sitemap/robots match the local expectations, OG images return 200, and no indexable route sends `x-robots-tag: noindex`.
 - [ ] Confirm external follow-ups are complete: the GitHub remote points to the `carloseur24` repository instead of the legacy handle, Netlify no longer advertises the legacy domain, and any controlled legacy domain is redirected or retired so it cannot serve the old persona.
 - [ ] **Gate:** production checks pass on `https://carlosuzt.com` for all eight verification areas with zero legacy persona residual; until the domain is live this gate stays unchecked and the verification is reported as blocked/pending, not complete.
+
+## External follow-ups carried from Plan 01
+
+- Update the git remote from the legacy GitHub handle to the `carloseur24` repository.
+- Update Netlify origin/domain configuration (`VITE_SITE_URL`, custom domain, and deploy aliases) so no legacy domain is advertised.
+- Retire or redirect any legacy domain still serving the old persona (`masteraless.com`, `master-aless.netlify.app`).
