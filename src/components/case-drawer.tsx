@@ -1,6 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import type { CaseStudy } from "@/lib/portfolio";
-import type { ReactNode } from "react";
 
 export function CaseDrawer({
   study,
@@ -34,81 +33,26 @@ export function CaseDrawer({
                 <Dialog.Description className="mt-4 max-w-[52ch] text-[13.5px] leading-[1.75] text-muted-foreground">
                   {study.summary}
                 </Dialog.Description>
-                <p className="mt-4 text-[12px] text-muted-foreground">{study.stack.join(" / ")}</p>
-
-                <Section n="01" title="The Engineering Bottleneck & High-Stakes Constraints">
-                  <List items={study.bottleneck} />
-                </Section>
-
-                <Section n="02" title="Architecture & Data Flow">
-                  <figure className="-mx-5 sm:mx-0">
-                    <pre
-                      tabIndex={0}
-                      aria-label={`${study.title} architecture diagram`}
-                      className="overflow-x-auto bg-term px-5 py-5 text-[10.5px] leading-[1.65] text-term-foreground outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:rounded-[var(--radius)] sm:text-[11.5px] sm:leading-[1.7]"
-                    >
-                      {study.diagram}
-                    </pre>
-                    {study.diagram.split("\n").some((l) => l.length > 46) && (
-                      <figcaption className="px-5 pt-2 text-[11px] text-muted-foreground sm:hidden">
-                        ← swipe to see the full diagram →
-                      </figcaption>
-                    )}
-                  </figure>
-                  <List items={study.flow} className="mt-6" />
-                </Section>
-
-                <Section n="03" title="Production Impact & Live URLs">
-                  <List items={study.impact} />
-                  {study.urls.length > 0 ? (
-                    <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[12.5px]">
-                      {study.urls.map((u) => (
-                        <a
-                          key={u}
-                          href={`https://${u}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="underline decoration-border underline-offset-4 transition-colors hover:text-accent"
-                        >
-                          {u} ↗
-                        </a>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="mt-6 text-[12.5px] text-muted-foreground">
-                      Internal system · no public URL
-                    </p>
-                  )}
-                </Section>
+                {study.stack.length > 0 && (
+                  <p className="mt-4 text-[12px] text-muted-foreground">
+                    {study.stack.join(" / ")}
+                  </p>
+                )}
+                <div className="mt-8 border-t border-foreground pt-6 text-[12.5px]">
+                  <a
+                    href={study.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+                  >
+                    {study.domain ?? study.url} ↗
+                  </a>
+                </div>
               </div>
             </>
           )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
-  );
-}
-
-function Section({ n, title, children }: { n: string; title: string; children: ReactNode }) {
-  return (
-    <section className="mt-10 border-t sm:mt-12 border-foreground pt-6">
-      <h3 className="mb-5 text-[11.5px] uppercase tracking-[0.14em] text-muted-foreground">
-        <span className="text-accent">{n} /</span> {title}
-      </h3>
-      {children}
-    </section>
-  );
-}
-
-function List({ items, className = "" }: { items: string[]; className?: string }) {
-  return (
-    <ul className={`space-y-3 text-[13px] leading-[1.65] ${className}`}>
-      {items.map((i) => (
-        <li key={i} className="grid grid-cols-[1.5ch_minmax(0,1fr)] gap-2">
-          <span className="text-muted-foreground">-</span>
-          <span>{i}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
