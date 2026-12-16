@@ -12,6 +12,7 @@ import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
+import { NAME } from "@/lib/portfolio";
 
 function NotFoundComponent() {
   return (
@@ -72,29 +73,29 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add a preview
-    // image here: every page without its own would inherit the root's preview image.
+    // Each content route sets its own title, description, OG tags, and canonical.
+    // Never add a preview image or canonical here: every page without its own
+    // would inherit the root's preview.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Portfolio" },
-      {
-        name: "description",
-        content: "Portfolio site.",
-      },
-      { property: "og:title", content: "Portfolio" },
-      {
-        property: "og:description",
-        content: "Portfolio site.",
-      },
-      { property: "og:type", content: "website" },
+      { name: "author", content: NAME },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      {
+        rel: "icon",
+        href: "/favicon.ico",
+        sizes: "any",
+      },
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
       },
       {
         rel: "preload",
