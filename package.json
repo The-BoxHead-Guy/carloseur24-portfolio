@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "verify:site": "node scripts/verify-site.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.4",
