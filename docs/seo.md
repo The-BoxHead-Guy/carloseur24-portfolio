@@ -16,6 +16,12 @@ Canonicals are set per route, not in `src/routes/__root.tsx`: TanStack Router co
 
 `?case=<slug>` does not change the canonical — case studies are drawers on `/`, not separate URLs.
 
+## Verification
+
+`node scripts/verify-site.mjs [baseUrl]` (also `pnpm verify:site`) fetches the public routes and assets and asserts the per-route metadata, canonical/OG/Twitter tags, JSON-LD Person fields and `@id` resolution, `/sitemap.xml` locs, `/robots.txt` rules, `/llms.txt` dossier, OG image dimensions/sizes, favicon responses, and absence of legacy tokens.
+
+Local production-preview verification passed on 2026-12-15 against `http://localhost:4173` (all 16 checks, plus `pnpm test`, `pnpm lint`, `pnpm build`, and a zero-match legacy deny-list grep over tracked files excluding `docs/plans/` and `docs/readme-github.md`). Production verification on `https://carlosuzt.com` remains pending until the domain is live.
+
 ## Pending custom-domain swap
 
 The canonical origin is `https://carlosuzt.com`, but the domain is not purchased/configured yet. The code, `.env.example`, `public/robots.txt`, and tests already point at it; Plan 04 owns the production swap:
