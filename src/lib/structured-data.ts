@@ -1,18 +1,55 @@
+import {
+  AEO_PHRASES,
+  EMAIL,
+  GITHUB_URL,
+  HOME_DESCRIPTION,
+  LOCATION,
+  NAME,
+  PUBLIC_WORK,
+  ROLE,
+  SCAEM_SYSTEMS,
+  SERVICES,
+  STACK_DESCRIPTION,
+  stackMatrix,
+} from "@/lib/portfolio";
 import { SITE_URL } from "@/lib/site";
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const PROFILE_PAGE_ID = `${SITE_URL}/#profile-page`;
+export const ITEM_LIST_ID = `${SITE_URL}/#item-list`;
 export const STACK_PAGE_ID = `${SITE_URL}/stack#web-page`;
 
-const SITE_NAME = "Portfolio";
-const HOME_DESCRIPTION = "Portfolio site.";
-const STACK_DESCRIPTION = "Portfolio stack.";
+const SITE_NAME = `${NAME} — Portfolio`;
+
+const KNOWS_ABOUT = Array.from(
+  new Set([
+    ROLE,
+    ...SERVICES.map((service) => service.title.replace(/\.$/, "")),
+    ...stackMatrix.flatMap((row) => row.items),
+    "SCAEM",
+    "Sonderbox",
+    "emergency software Venezuela",
+    "SEO landing pages",
+    "AEO",
+  ]),
+);
 
 function personNode() {
   return {
     "@type": "Person",
     "@id": PERSON_ID,
+    name: NAME,
+    url: SITE_URL,
+    jobTitle: ROLE,
+    description: AEO_PHRASES[0],
+    email: EMAIL,
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: LOCATION,
+    },
+    sameAs: [GITHUB_URL],
+    knowsAbout: KNOWS_ABOUT,
   };
 }
 
@@ -45,7 +82,7 @@ function stackPageNode() {
     "@type": "WebPage",
     "@id": STACK_PAGE_ID,
     url: `${SITE_URL}/stack`,
-    name: `Stack — ${SITE_NAME}`,
+    name: `Stack — ${NAME}`,
     description: STACK_DESCRIPTION,
     isPartOf: { "@id": WEBSITE_ID },
     author: { "@id": PERSON_ID },
@@ -53,11 +90,36 @@ function stackPageNode() {
   };
 }
 
-/** Structured data for `/`: Person + WebSite + ProfilePage. */
+function itemListNode() {
+  const entries = [
+    ...SCAEM_SYSTEMS.map((system) => ({
+      name: system.name,
+      url: system.url,
+    })),
+    ...PUBLIC_WORK.map((project) => ({
+      name: project.name,
+      url: project.url,
+    })),
+  ];
+
+  return {
+    "@type": "ItemList",
+    "@id": ITEM_LIST_ID,
+    name: `SCAEM systems and public work by ${NAME}`,
+    itemListElement: entries.map((entry, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: entry.name,
+      url: entry.url,
+    })),
+  };
+}
+
+/** Structured data for `/`: Person + WebSite + ProfilePage + ItemList. */
 export function homeGraph() {
   return {
     "@context": "https://schema.org",
-    "@graph": [personNode(), websiteNode(), profilePageNode()],
+    "@graph": [personNode(), websiteNode(), profilePageNode(), itemListNode()],
   };
 }
 
