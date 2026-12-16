@@ -1,4 +1,6 @@
-const DEFAULT_SITE_URL = "https://masteraless.com";
+import { CANONICAL_ORIGIN } from "./portfolio";
+
+const DEFAULT_SITE_URL = CANONICAL_ORIGIN;
 
 /**
  * Resolve the public origin. The trailing slash is stripped so callers can

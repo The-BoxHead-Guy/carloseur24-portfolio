@@ -1,22 +1,15 @@
-# The Boxhead Guy — Portfolio
+# Carlos Uzcátegui — Portfolio
 
-Personal portfolio of Jhon Alessandro, an architect and systems engineer based in Venezuela. It presents production case studies in resilient backends, multi-tenant SaaS, and emergency response infrastructure.
+Personal portfolio of Carlos Uzcátegui, a mid-senior software architect and AI agent specialist in Venezuela (`carloseur24`). Built with TanStack Router and TanStack Start, deployed on Netlify with server-side rendering.
 
-## Overview
-
-The site has a portfolio home page with a case-study drawer and a dedicated stack page. Content — case studies, stack matrix, and the `/llms.txt` dossier — lives in `src/lib/portfolio.ts`; the pages and `/llms.txt` read from it so copy stays in sync.
-
-Focus areas:
-
-- Resilient backends and asynchronous pipelines
-- Multi-tenant SaaS with isolated schemas
-- Offline-first tools for emergency response
+Content — identity, services, SCAEM proof systems, Sonderbox work, track record, public work, stack, and the `/llms.txt` dossier — lives in `src/lib/portfolio.ts`; the pages and `/llms.txt` read from it so copy stays in sync.
 
 ## Routes
 
-- `/` — portfolio overview and case-study drawer (`?case=<slug>`)
+- `/` — overview, systems/public-work drawers (`?case=<slug>`), and contact
 - `/stack` — technical stack by layer
 - `/llms.txt` — plain-text dossier for language models
+- `/sitemap.xml` — sitemap generated from the public route list
 
 ## Development
 
@@ -42,8 +35,10 @@ Configuration lives in `netlify.toml`, not in the dashboard:
 - Publish directory: `dist/client`
 - Node: 22 (`[build.environment] NODE_VERSION`)
 
-SSR is handled by `@netlify/vite-plugin-tanstack-start`, wired into `vite.config.ts`. It writes the server function to `.netlify/v1/functions/server.mjs`, which serves every route; `dist/client` holds only static assets (hashed JS/CSS, `robots.txt`, `favicon.ico`) and there is no prerendered `index.html`. `.netlify/` is a build artifact and is gitignored.
+SSR is handled by `@netlify/vite-plugin-tanstack-start`, wired into `vite.config.ts`. It writes the server function to `.netlify/v1/functions/server.mjs`, which serves every route; `dist/client` holds only static assets (hashed JS/CSS, `robots.txt`, fonts, favicon, and OG images) and there is no prerendered `index.html`. `.netlify/` is a build artifact and is gitignored.
 
 Every pull request gets a deploy preview automatically, and `vite dev` emulates the Netlify platform locally through the same plugin.
 
 The Netlify CLI is optional and only a local convenience (`pnpm dlx netlify-cli deploy --build` after `netlify login` and `netlify link`). Production promotion and custom-domain setup happen in the Netlify UI.
+
+The canonical origin is `https://carlosuzt.com`. The domain is not configured yet, so `VITE_SITE_URL` remains the deploy override; the code fallback already points at the canonical origin.

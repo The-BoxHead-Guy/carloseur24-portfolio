@@ -1,27 +1,55 @@
-import { caseStudies, EMAIL, GITHUB } from "@/lib/portfolio";
+import {
+  AEO_PHRASES,
+  EMAIL,
+  GITHUB_URL,
+  HOME_DESCRIPTION,
+  LOCATION,
+  NAME,
+  PUBLIC_WORK,
+  ROLE,
+  SCAEM_SYSTEMS,
+  SERVICES,
+  STACK_DESCRIPTION,
+  stackMatrix,
+} from "@/lib/portfolio";
 import { SITE_URL } from "@/lib/site";
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const PROFILE_PAGE_ID = `${SITE_URL}/#profile-page`;
+export const ITEM_LIST_ID = `${SITE_URL}/#item-list`;
 export const STACK_PAGE_ID = `${SITE_URL}/stack#web-page`;
 
-const PERSON_NAME = "Jhon Alessandro";
-const JOB_TITLE = "Architect & Systems Engineer";
-const HOME_DESCRIPTION =
-  "Resilient backends, multi-tenant SaaS and emergency response infrastructure. Case studies from Sistemas SCAEM and Dataemergencia.";
-const STACK_DESCRIPTION = "Core competencies across backend, frontend, data and infrastructure.";
-const GITHUB_URL = `https://github.com/${GITHUB}`;
+const SITE_NAME = `${NAME} — Portfolio`;
+
+const KNOWS_ABOUT = Array.from(
+  new Set([
+    ROLE,
+    ...SERVICES.map((service) => service.title.replace(/\.$/, "")),
+    ...stackMatrix.flatMap((row) => row.items),
+    "SCAEM",
+    "Sonderbox",
+    "emergency software Venezuela",
+    "SEO landing pages",
+    "AEO",
+  ]),
+);
 
 function personNode() {
   return {
     "@type": "Person",
     "@id": PERSON_ID,
-    name: PERSON_NAME,
-    jobTitle: JOB_TITLE,
+    name: NAME,
+    url: SITE_URL,
+    jobTitle: ROLE,
+    description: AEO_PHRASES[0],
     email: EMAIL,
-    homeLocation: { "@type": "Place", name: "Venezuela" },
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: LOCATION,
+    },
     sameAs: [GITHUB_URL],
+    knowsAbout: KNOWS_ABOUT,
   };
 }
 
@@ -30,7 +58,7 @@ function websiteNode() {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     url: SITE_URL,
-    name: `${PERSON_NAME} — ${JOB_TITLE}`,
+    name: SITE_NAME,
     description: HOME_DESCRIPTION,
     inLanguage: "en",
     author: { "@id": PERSON_ID },
@@ -42,31 +70,10 @@ function profilePageNode() {
     "@type": "ProfilePage",
     "@id": PROFILE_PAGE_ID,
     url: SITE_URL,
-    name: `${PERSON_NAME} — ${JOB_TITLE}`,
+    name: SITE_NAME,
     description: HOME_DESCRIPTION,
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": PERSON_ID },
-  };
-}
-
-function caseStudyItemList() {
-  return {
-    "@type": "ItemList",
-    name: "Selected systems and architecture case studies",
-    itemListElement: caseStudies.map((study, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "CreativeWork",
-        name: study.title,
-        description: study.summary,
-        about: {
-          "@type": "Thing",
-          name: study.domain ?? study.stack.join(", "),
-        },
-        keywords: study.stack.join(", "),
-      },
-    })),
   };
 }
 
@@ -75,7 +82,7 @@ function stackPageNode() {
     "@type": "WebPage",
     "@id": STACK_PAGE_ID,
     url: `${SITE_URL}/stack`,
-    name: `Stack — ${PERSON_NAME}`,
+    name: `Stack — ${NAME}`,
     description: STACK_DESCRIPTION,
     isPartOf: { "@id": WEBSITE_ID },
     author: { "@id": PERSON_ID },
@@ -83,11 +90,36 @@ function stackPageNode() {
   };
 }
 
-/** Structured data for `/`: one Person + WebSite + ProfilePage + case-study ItemList. */
+function itemListNode() {
+  const entries = [
+    ...SCAEM_SYSTEMS.map((system) => ({
+      name: system.name,
+      url: system.url,
+    })),
+    ...PUBLIC_WORK.map((project) => ({
+      name: project.name,
+      url: project.url,
+    })),
+  ];
+
+  return {
+    "@type": "ItemList",
+    "@id": ITEM_LIST_ID,
+    name: `SCAEM systems and public work by ${NAME}`,
+    itemListElement: entries.map((entry, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: entry.name,
+      url: entry.url,
+    })),
+  };
+}
+
+/** Structured data for `/`: Person + WebSite + ProfilePage + ItemList. */
 export function homeGraph() {
   return {
     "@context": "https://schema.org",
-    "@graph": [personNode(), websiteNode(), profilePageNode(), caseStudyItemList()],
+    "@graph": [personNode(), websiteNode(), profilePageNode(), itemListNode()],
   };
 }
 

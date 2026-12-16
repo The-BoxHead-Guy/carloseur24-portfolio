@@ -1,4 +1,4 @@
-# The Boxhead Guy — Portfolio
+# Carlos Uzcátegui Portfolio
 
 ## Project rules
 

@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://masteraless.com/sitemap.xml
+Sitemap: https://carlosuzt.com/sitemap.xml

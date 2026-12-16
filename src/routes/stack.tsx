@@ -1,38 +1,31 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { stackMatrix } from "@/lib/portfolio";
+import {
+  STACK_DESCRIPTION,
+  STACK_OG_DESCRIPTION,
+  STACK_OG_IMAGE_ALT,
+  STACK_TITLE,
+  stackMatrix,
+} from "@/lib/portfolio";
 import { assetUrl, canonical } from "@/lib/site";
 import { serializeJsonLd, stackGraph } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/stack")({
   head: () => ({
     meta: [
-      { title: "Stack — Jhon Alessandro" },
-      {
-        name: "description",
-        content: "Core competencies across backend, frontend, data and infrastructure.",
-      },
-      { property: "og:title", content: "Stack — Jhon Alessandro" },
-      {
-        property: "og:description",
-        content: "Core competencies across backend, frontend, data and infrastructure.",
-      },
+      { title: STACK_TITLE },
+      { name: "description", content: STACK_DESCRIPTION },
+      { property: "og:title", content: STACK_TITLE },
+      { property: "og:description", content: STACK_OG_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonical("/stack") },
       { property: "og:image", content: assetUrl("/og/stack.png") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      {
-        property: "og:image:alt",
-        content:
-          "Jhon Alessandro technical stack by layer: backend, frontend, data and infrastructure.",
-      },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image:alt", content: STACK_OG_IMAGE_ALT },
+      { name: "twitter:title", content: STACK_TITLE },
+      { name: "twitter:description", content: STACK_OG_DESCRIPTION },
       { name: "twitter:image", content: assetUrl("/og/stack.png") },
-      {
-        name: "twitter:image:alt",
-        content:
-          "Jhon Alessandro technical stack by layer: backend, frontend, data and infrastructure.",
-      },
+      { name: "twitter:image:alt", content: STACK_OG_IMAGE_ALT },
     ],
     links: [{ rel: "canonical", href: canonical("/stack") }],
     scripts: [{ type: "application/ld+json", children: serializeJsonLd(stackGraph()) }],
@@ -45,7 +38,7 @@ function StackPage() {
     <main className="mx-auto w-full max-w-[1280px] px-5 sm:px-10 lg:px-16">
       <section className="grid grid-cols-12 gap-x-8 border-b border-border pb-14 pt-14 sm:pt-20">
         <h1 className="col-span-12 font-serif text-[38px] leading-[1.06] tracking-[-0.02em] sm:text-[48px] lg:col-span-9 lg:text-[56px]">
-          Technical stack, <em className="italic">by layer.</em>
+          Technical stack
         </h1>
       </section>
       <section className="grid grid-cols-12 gap-x-8 gap-y-6 py-14">
@@ -76,7 +69,7 @@ function StackPage() {
             hash="work"
             className="mt-8 inline-block text-[12.5px] text-muted-foreground transition-colors hover:text-accent"
           >
-            [← back to case studies]
+            [← back]
           </Link>
         </div>
       </section>
