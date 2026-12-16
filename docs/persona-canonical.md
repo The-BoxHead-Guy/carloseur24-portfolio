@@ -261,7 +261,7 @@ Keep the dossier README-grounded; no metrics or legacy claims.
 | JSON-LD | `src/lib/structured-data.ts` | `Person`: name `Carlos Uzcátegui`, jobTitle `mid-senior software architect and AI agent specialist`, email `carloseur24@sonderbox.cloud`, address/location `Venezuela`, `sameAs: ["https://github.com/carloseur24"]`, knowsAbout from README stack/services. `WebSite`: name `Carlos Uzcátegui — Portfolio` (or `Carlos Uzcátegui`), url `SITE_URL`, description from home meta. `ProfilePage`: home URL, description, mainEntity Person. `WebPage`: `/stack` URL, stack description, author/about Person. `ItemList` (if emitted): SCAEM systems + public work with README names/URLs. All @ids derive from `SITE_URL`. | [R]/[U] facts, [D] schema |
 | `?case=<slug>` drawer | `src/components/case-drawer.tsx` + `index.tsx` search param | Linkable `?case=<slug>`, Back closes. See Section 5 entries. Drawer renders only title, index, domain/URL, README summary, stack where README provides it. Remove/replace legacy bottleneck/diagram/flow/impact sections. | [D] structure, [R] content |
 | Sitemap / robots | `publicRoutes`, `public/robots.txt` | `https://carlosuzt.com/` and `https://carlosuzt.com/stack`; `Sitemap: https://carlosuzt.com/sitemap.xml`; no `Disallow` | [U]/[D] |
-| Origin config | `src/lib/site.ts`, `.env.example`, `docs/seo.md`, `src/test/site.test.ts` | Fallback `https://carlosuzt.com`, keep `VITE_SITE_URL` override and trailing-slash handling | [U] |
+| Origin config | `src/lib/site.ts`, `.env.example`, `src/test/site.test.ts` | Fallback `https://carlosuzt.com`, keep `VITE_SITE_URL` override and trailing-slash handling | [U] |
 
 ### 4.1 `?case=<slug>` canonical entries
 
