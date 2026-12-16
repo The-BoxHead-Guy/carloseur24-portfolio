@@ -1,4 +1,4 @@
-# Portfolio
+# Carlos Uzcátegui Portfolio
 
 ## Project rules
 
