@@ -46,7 +46,7 @@ Checked with `curl -sS -o /dev/null -L --max-time 15 -w "%{http_code} %{url_effe
 | `https://zur.dataemergencia.com` | 200 | `https://zur.dataemergencia.com/` |
 | `https://qrnet.app` | 200 | `https://qrnet.app/` |
 | `https://fastcatalog.sonderbox.cloud` | 200 | `https://fastcatalog.sonderbox.cloud/` |
-| `http://carlosuzt.me` / `https://carlosuzt.me` | DNS failure (`Could not resolve host`) | README's listed portfolio domain is not reachable |
+| README's listed `.me` portfolio domain | DNS failure (`Could not resolve host`) | Listed portfolio domain is not reachable |
 | `https://carlosuzt.com` | DNS failure (`Could not resolve host`) | User-chosen canonical origin; not purchased/configured yet |
 
 No status was used to change or extend any README claim.
@@ -57,10 +57,10 @@ No status was used to change or extend any README claim.
 | --- | --- | --- |
 | "I started as a junior full-stack in 2023. Four years later..." conflicts with 2023→2026 being three years | Keep README wording verbatim (`Four years later`) on the canonical copy | User decision, 2026-12-15 |
 | Role/title phrasing | `mid-senior software architect and AI agent specialist` | README wording, confirmed by plan spec |
-| README lists `carlosuzt.me`; user chose `carlosuzt.com` | Canonical origin is `https://carlosuzt.com`; `carlosuzt.me` is not used anywhere on the site. Domain is not yet configured, so `VITE_SITE_URL` remains the deploy override | User decision carried in plan spec (2026-12-15); DNS verified failing |
-| README email `carloseur24@gmail.com` vs chosen email | Canonical contact email is `carloseur24@sonderbox.cloud`; Gmail address is not carried over | User decision carried in plan spec (2026-12-15) |
+| README lists a `.me` domain; user chose `carlosuzt.com` | Canonical origin is `https://carlosuzt.com`; the README `.me` domain is not used anywhere on the site. Domain is not yet configured, so `VITE_SITE_URL` remains the deploy override | User decision carried in plan spec (2026-12-15); DNS verified failing |
+| README Gmail address vs chosen email | Canonical contact email is `carloseur24@sonderbox.cloud`; the Gmail address is not carried over | User decision carried in plan spec (2026-12-15) |
 | Track-record line "The old portfolio needs no link. It is the backlog." | Keep every README line, including this sentence | User decision, 2026-12-15 |
-| README closing line "Portfolio: `carlosuzt.me` — new landing in progress. Until then, this README is the portfolio." | Origin is replaced by `https://carlosuzt.com`; the "new landing in progress / README is the portfolio" meta statement is not reproduced on the live site and is replaced by the site's contact CTA | Derived from user origin decision + content policy |
+| README closing portfolio/meta line | Origin is replaced by `https://carlosuzt.com`; the "new landing in progress / README is the portfolio" meta statement is not reproduced on the live site and is replaced by the site's contact CTA | Derived from user origin decision + content policy |
 | Public work repo `sonder-skills` lives under `github.com/aliance-team` | Keep exact README URL `https://github.com/aliance-team/sonder-skills` | README link verified 200 |
 | Content scope | README-only content; no legacy case studies, diagrams, metrics, or unverified claims | User decision carried in plan spec (2026-12-15) |
 | Optional external links | Recorded as links, not expanded into claims | Plan assumption |
