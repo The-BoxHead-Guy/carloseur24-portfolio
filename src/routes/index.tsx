@@ -1,7 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
+import type { ReactNode } from "react";
 import { CaseDrawer } from "@/components/case-drawer";
-import { caseStudies, llmsTxt, type CaseStudy } from "@/lib/portfolio";
-import { canonical } from "@/lib/site";
+import {
+  AEO_DEFINITION,
+  BASE_STACK_LINE,
+  CANONICAL_ORIGIN,
+  CONTACT_CTA_COPY,
+  EMAIL,
+  GAP_PARAGRAPHS,
+  GAP_POINTS,
+  GITHUB_URL,
+  HOME_DESCRIPTION,
+  HOME_OG_DESCRIPTION,
+  HOME_OG_IMAGE_ALT,
+  HOME_TITLE,
+  INTRO,
+  NOT_FOR_PARAGRAPHS,
+  POSITIONING,
+  PUBLIC_WORK,
+  PUBLIC_WORK_LEAD,
+  SCAEM_CLOSING,
+  SCAEM_LEAD,
+  SCAEM_SYSTEMS,
+  SEO_KEYWORDS,
+  SERVICES,
+  SONDERBOX_CLOSING,
+  SONDERBOX_ITEMS,
+  TRACK_RECORD,
+  TRACK_RECORD_CLOSING,
+  TRACK_RECORD_LEAD,
+  caseStudies,
+  llmsTxt,
+  type CaseStudy,
+} from "@/lib/portfolio";
+import { assetUrl, canonical } from "@/lib/site";
 import { homeGraph, serializeJsonLd } from "@/lib/structured-data";
 import { useCopy } from "@/lib/use-copy";
 
@@ -12,19 +44,21 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Portfolio" },
-      {
-        name: "description",
-        content: "Portfolio site.",
-      },
-      { property: "og:title", content: "Portfolio" },
-      {
-        property: "og:description",
-        content: "Portfolio site.",
-      },
+      { title: HOME_TITLE },
+      { name: "description", content: HOME_DESCRIPTION },
+      { name: "keywords", content: SEO_KEYWORDS.join(", ") },
+      { property: "og:title", content: HOME_TITLE },
+      { property: "og:description", content: HOME_OG_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonical("/") },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: assetUrl("/og/home.png") },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: HOME_OG_IMAGE_ALT },
+      { name: "twitter:title", content: HOME_TITLE },
+      { name: "twitter:description", content: HOME_OG_DESCRIPTION },
+      { name: "twitter:image", content: assetUrl("/og/home.png") },
+      { name: "twitter:image:alt", content: HOME_OG_IMAGE_ALT },
     ],
     links: [{ rel: "canonical", href: canonical("/") }],
     scripts: [{ type: "application/ld+json", children: serializeJsonLd(homeGraph()) }],
@@ -33,6 +67,16 @@ export const Route = createFileRoute("/")({
 });
 
 const label = "text-[11.5px] uppercase tracking-[0.14em] text-muted-foreground";
+const sectionClass =
+  "grid scroll-mt-24 grid-cols-12 gap-x-8 gap-y-6 border-b border-border py-10 sm:py-14";
+
+function getCaseStudy(slug: string): CaseStudy | undefined {
+  return caseStudies.find((study) => study.slug === slug);
+}
+
+function indexLabel(value: number): string {
+  return `${String(value).padStart(2, "0")} /`;
+}
 
 function Index() {
   const { case: openSlug } = Route.useSearch();
@@ -40,128 +84,301 @@ function Index() {
   const open = (slug: string) => navigate({ to: ".", search: { case: slug }, resetScroll: false });
   const close = () => navigate({ to: ".", search: {}, resetScroll: false });
   const study = caseStudies.find((c) => c.slug === openSlug);
-  const flagship = caseStudies.filter((c) => c.flagship);
-  const secondary = caseStudies.filter((c) => !c.flagship);
 
   return (
     <main className="mx-auto w-full max-w-[1280px] px-5 sm:px-10 lg:px-16">
       <section className="grid grid-cols-12 gap-x-8 gap-y-6 border-b border-border pb-10 pt-10 sm:gap-y-8 sm:pb-16 sm:pt-20">
+        <p className={`col-span-12 ${label}`}>{BASE_STACK_LINE}</p>
         <h1 className="col-span-12 font-serif text-[36px] leading-[1.06] min-[400px]:text-[38px] tracking-[-0.02em] [text-wrap:balance] sm:text-[48px] lg:col-span-9 lg:text-[56px]">
-          Portfolio
+          {POSITIONING}
         </h1>
-        <p className="col-span-12 mt-0 max-w-[56ch] sm:mt-10 text-[13.5px] leading-[1.75] text-muted-foreground md:col-span-7 lg:col-span-5">
-          Content is being prepared.
+        <p className="col-span-12 mt-0 max-w-[62ch] text-[13.5px] leading-[1.75] text-muted-foreground sm:mt-6 md:col-span-8 lg:col-span-6">
+          {INTRO}
         </p>
       </section>
 
-      <section
-        id="work"
-        className="grid scroll-mt-24 grid-cols-12 gap-x-8 gap-y-6 border-b border-border py-10 sm:py-14"
-      >
-        <h2 className={`col-span-12 lg:col-span-3 ${label}`}>Case Studies</h2>
+      <section className={sectionClass}>
+        <h2 className={`col-span-12 lg:col-span-3 ${label}`}>The gap</h2>
         <div className="col-span-12 lg:col-span-9">
-          {flagship.map((c, i) => (
-            <CaseRow key={c.slug} study={c} first={i === 0} onOpen={open} />
-          ))}
-          {secondary.length > 0 && (
-            <div className="mt-10 border-t border-border pt-6">
-              <p className={label}>Also in production</p>
-              {secondary.map((c) => (
-                <button
-                  key={c.slug}
-                  type="button"
-                  onClick={() => open(c.slug)}
-                  className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-b border-border py-4 text-left last:border-b-0"
+          <div className="max-w-[64ch] space-y-3 text-[13.5px] leading-[1.75] text-muted-foreground">
+            {GAP_PARAGRAPHS.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <ul className="mt-6 max-w-[68ch] space-y-4 border-t border-border pt-6">
+            {GAP_POINTS.map((point) => (
+              <li key={point.title} className="text-[13px] leading-[1.7]">
+                <span className="font-medium">{point.title}</span>{" "}
+                <span className="text-muted-foreground">{point.body}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={sectionClass}>
+        <h2 className={`col-span-12 lg:col-span-3 ${label}`}>Services</h2>
+        <div className="col-span-12 lg:col-span-9">
+          <div>
+            {SERVICES.map((service, i) => (
+              <div
+                key={service.title}
+                className={`grid grid-cols-1 gap-x-6 gap-y-2 border-t py-5 md:grid-cols-[3rem_minmax(0,1fr)] ${i === 0 ? "border-foreground" : "border-border"}`}
+              >
+                <span className="text-[12px] text-accent">{indexLabel(i + 1)}</span>
+                <div>
+                  <h3 className="font-serif text-[21px] leading-tight">{service.title}</h3>
+                  <p className="mt-1 max-w-[64ch] text-[13px] leading-[1.7] text-muted-foreground">
+                    {service.body}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 max-w-[64ch] text-[13px] leading-[1.75] text-muted-foreground">
+            {AEO_DEFINITION}
+          </p>
+        </div>
+      </section>
+
+      <section id="work" className={sectionClass}>
+        <h2 className={`col-span-12 lg:col-span-3 ${label}`}>Proof, not promises</h2>
+        <div className="col-span-12 lg:col-span-9">
+          <h3 className="font-serif text-[24px] leading-tight">
+            SCAEM — emergency software running in Venezuela
+          </h3>
+          <p className="mt-2 text-[13px] leading-[1.7] text-muted-foreground">{SCAEM_LEAD}</p>
+          <div className="mt-5 border-t border-foreground">
+            {SCAEM_SYSTEMS.map((system, i) => {
+              const slug = system.name.toLowerCase();
+              const record = getCaseStudy(slug);
+              const index = record?.index ?? String(i + 1).padStart(2, "0");
+              return (
+                <div
+                  key={system.name}
+                  className="grid grid-cols-1 gap-x-6 gap-y-2 border-b border-border py-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.1fr)_minmax(0,1.6fr)]"
                 >
-                  <span className="min-w-0">
-                    <span className="mr-3 text-[12px] text-accent">{c.index} /</span>
-                    <span className="font-serif text-[19px] group-hover:underline">{c.title}</span>
-                    {c.domain && (
-                      <span className="ml-2 text-[12.5px] text-muted-foreground">{c.domain}</span>
-                    )}
-                  </span>
-                  <span className="text-[12px] text-muted-foreground transition-colors group-hover:text-accent">
-                    [read →]
-                  </span>
-                </button>
-              ))}
+                  <button type="button" onClick={() => open(slug)} className="group text-left">
+                    <span className="mr-2 text-[12px] text-accent">{index} /</span>
+                    <span className="font-serif text-[19px] group-hover:underline">
+                      {system.name}
+                    </span>
+                  </button>
+                  <a
+                    href={system.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[12.5px] text-muted-foreground transition-colors hover:text-accent"
+                  >
+                    {system.domain} ↗
+                  </a>
+                  <p className="text-[13px] leading-[1.65]">{system.description}</p>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-5 text-[13px] leading-[1.7] text-muted-foreground">{SCAEM_CLOSING}</p>
+
+          <div className="mt-12">
+            <h3 className="font-serif text-[24px] leading-tight">
+              Sonderbox — the machine behind the ads
+            </h3>
+            <ul className="mt-4 space-y-3 border-t border-foreground pt-5">
+              {SONDERBOX_ITEMS.map((item) => {
+                const itemUrl = "url" in item ? item.url : undefined;
+                const itemDomain = "domain" in item ? item.domain : undefined;
+                return (
+                  <li
+                    key={item.title}
+                    className="grid grid-cols-[1.5ch_minmax(0,1fr)] gap-2 text-[13px] leading-[1.7]"
+                  >
+                    <span className="text-muted-foreground">-</span>
+                    <span>
+                      {itemUrl ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => open(item.title.toLowerCase())}
+                            className="font-medium underline-offset-4 hover:underline"
+                          >
+                            {item.title}
+                          </button>{" "}
+                          (
+                          <a
+                            href={itemUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-muted-foreground transition-colors hover:text-accent"
+                          >
+                            {itemDomain} ↗
+                          </a>
+                          ): <span className="text-muted-foreground">{item.body}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="font-medium">{item.title}</span>{" "}
+                          <span className="text-muted-foreground">{item.body}</span>
+                        </>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-5 text-[13px] leading-[1.7] text-muted-foreground">
+              {SONDERBOX_CLOSING}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className={sectionClass}>
+        <h2 className={`col-span-12 lg:col-span-3 ${label}`}>Track record</h2>
+        <div className="col-span-12 lg:col-span-9">
+          <p className="max-w-[64ch] text-[13.5px] leading-[1.75] text-muted-foreground">
+            {TRACK_RECORD_LEAD}
+          </p>
+          <div className="mt-5 border-t border-foreground">
+            <div className="hidden grid-cols-[5rem_minmax(0,1fr)_minmax(0,1.6fr)] gap-x-6 border-b border-border py-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground md:grid">
+              <span>Year</span>
+              <span>Where</span>
+              <span>What I did</span>
             </div>
-          )}
-          {caseStudies.length === 0 && (
-            <p className="text-[13px] leading-[1.65] text-muted-foreground">No case studies yet.</p>
-          )}
+            {TRACK_RECORD.map((entry) => (
+              <div
+                key={`${entry.year}-${entry.where}`}
+                className="grid grid-cols-1 gap-x-6 gap-y-1 border-b border-border py-4 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1.6fr)]"
+              >
+                <span className="text-[12px] text-muted-foreground">{entry.year}</span>
+                <span className="text-[13.5px]">
+                  <span className="font-medium">{entry.where}</span>
+                  {entry.qualifier && (
+                    <span className="text-muted-foreground"> ({entry.qualifier})</span>
+                  )}
+                </span>
+                <span className="text-[13px] leading-[1.65] text-muted-foreground">
+                  {entry.what}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 max-w-[64ch] text-[13.5px] leading-[1.75] text-muted-foreground">
+            {TRACK_RECORD_CLOSING}
+          </p>
+        </div>
+      </section>
+
+      <section className={sectionClass}>
+        <h2 className={`col-span-12 lg:col-span-3 ${label}`}>Public work</h2>
+        <div className="col-span-12 lg:col-span-9">
+          <p className="max-w-[64ch] text-[13.5px] leading-[1.75] text-muted-foreground">
+            {PUBLIC_WORK_LEAD}
+          </p>
+          <div className="mt-5 border-t border-foreground">
+            {PUBLIC_WORK.map((project) => {
+              const record = getCaseStudy(project.name);
+              return (
+                <div
+                  key={project.name}
+                  className="grid grid-cols-1 gap-x-6 gap-y-2 border-b border-border py-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.8fr)_minmax(0,0.7fr)]"
+                >
+                  <div className="min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => open(project.name)}
+                      className="group text-left"
+                    >
+                      <span className="mr-2 text-[12px] text-accent">{record?.index ?? ""} /</span>
+                      <span className="font-serif text-[19px] group-hover:underline">
+                        {project.name}
+                      </span>
+                    </button>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-1 block break-all text-[11.5px] text-muted-foreground transition-colors hover:text-accent"
+                    >
+                      {project.url} ↗
+                    </a>
+                  </div>
+                  <p className="text-[13px] leading-[1.65]">{project.summary}</p>
+                  <p className="text-[12px] leading-[1.7] text-muted-foreground md:text-right">
+                    {project.stack.join(" / ")}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className={sectionClass}>
+        <h2 className={`col-span-12 lg:col-span-3 ${label}`}>Who this is not for</h2>
+        <div className="col-span-12 lg:col-span-9">
+          <p className="max-w-[64ch] text-[13.5px] leading-[1.75] text-muted-foreground">
+            {NOT_FOR_PARAGRAPHS[0]}
+          </p>
         </div>
       </section>
 
       <MachineAccess />
 
-      <ContactSection />
+      <section
+        id="contact"
+        className="grid scroll-mt-24 grid-cols-12 gap-x-8 gap-y-6 border-t border-border py-10 sm:py-14"
+      >
+        <h2 className={`col-span-12 lg:col-span-3 ${label}`}>Contact</h2>
+        <div className="col-span-12 lg:col-span-9">
+          <p className="max-w-[64ch] text-[13.5px] leading-[1.75] text-muted-foreground">
+            {CONTACT_CTA_COPY}
+          </p>
+          <div className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-3 text-[12.5px]">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+            >
+              [write →]
+            </a>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+            >
+              [GitHub ↗]
+            </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="text-muted-foreground transition-colors hover:text-accent"
+            >
+              {EMAIL}
+            </a>
+          </div>
+          <p className="mt-4 text-[12px] text-muted-foreground">{CANONICAL_ORIGIN}</p>
+        </div>
+      </section>
 
       <CaseDrawer study={study} onClose={close} />
     </main>
   );
 }
 
-function CaseRow({
-  study: c,
-  first,
-  onOpen,
-}: {
-  study: CaseStudy;
-  first: boolean;
-  onOpen: (slug: string) => void;
-}) {
+function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
-    <button
-      type="button"
-      onClick={() => onOpen(c.slug)}
-      className={`group grid w-full grid-cols-1 gap-x-8 gap-y-3 border-t py-6 text-left md:grid-cols-9 ${first ? "border-foreground" : "border-border"}`}
-    >
-      <div className="md:col-span-4">
-        <span className="text-[12px] text-accent">{c.index} /</span>
-        <h3 className="mt-1 font-serif text-[24px] leading-tight group-hover:underline">
-          {c.title}
-          {c.domain && (
-            <span className="ml-1.5 font-mono text-[15px] text-muted-foreground">{c.domain}</span>
-          )}
-        </h3>
-      </div>
-      <p className="text-[13px] leading-[1.65] md:col-span-3">{c.summary}</p>
-      <p className="text-[12px] leading-[1.7] text-muted-foreground md:col-span-2 md:text-right">
-        {c.stack.map((s, i) => (
-          <span key={s} className="md:block">
-            {s}
-            {i < c.stack.length - 1 && <span className="md:hidden"> / </span>}
-          </span>
-        ))}
-      </p>
-    </button>
-  );
-}
-
-function ContactSection() {
-  return (
-    <section
-      id="contact"
-      className="grid scroll-mt-24 grid-cols-12 gap-x-8 gap-y-6 border-t border-border py-10 sm:py-14"
-    >
-      <h2 className={`col-span-12 lg:col-span-3 ${label}`}>Contact</h2>
-      <div className="col-span-12 lg:col-span-9">
-        <p className="text-[13.5px] leading-[1.75] text-muted-foreground">
-          Contact details are being prepared.
-        </p>
-      </div>
+    <section id={id} className={sectionClass}>
+      <h2 className={`col-span-12 lg:col-span-3 ${label}`}>{title}</h2>
+      <div className="col-span-12 lg:col-span-9">{children}</div>
     </section>
   );
 }
 
 function MachineAccess() {
   const { copied, copy } = useCopy();
-  const lines = llmsTxt.split("\n");
+  const lines = llmsTxt.replace(/\n$/, "").split("\n");
   return (
-    <section className="grid grid-cols-12 gap-x-8 gap-y-6 py-10 sm:py-14">
-      <h2 className={`col-span-12 lg:col-span-3 ${label}`}>Machine Access</h2>
-      <div className="col-span-12 overflow-hidden rounded-[var(--radius)] bg-term text-[12.5px] leading-[1.8] text-term-foreground lg:col-span-9">
+    <Section title="Machine Access">
+      <div className="overflow-hidden rounded-[var(--radius)] bg-term text-[12.5px] leading-[1.8] text-term-foreground">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-term-foreground/10 px-5 py-3 text-[11.5px] text-term-foreground/50">
           <span>GET /llms.txt</span>
           <span className="flex items-center gap-4">
@@ -192,6 +409,6 @@ function MachineAccess() {
           ))}
         </pre>
       </div>
-    </section>
+    </Section>
   );
 }
