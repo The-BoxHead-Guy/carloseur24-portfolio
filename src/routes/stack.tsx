@@ -1,24 +1,31 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { stackMatrix } from "@/lib/portfolio";
-import { canonical } from "@/lib/site";
+import {
+  STACK_DESCRIPTION,
+  STACK_OG_DESCRIPTION,
+  STACK_OG_IMAGE_ALT,
+  STACK_TITLE,
+  stackMatrix,
+} from "@/lib/portfolio";
+import { assetUrl, canonical } from "@/lib/site";
 import { serializeJsonLd, stackGraph } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/stack")({
   head: () => ({
     meta: [
-      { title: "Stack — Portfolio" },
-      {
-        name: "description",
-        content: "Portfolio stack.",
-      },
-      { property: "og:title", content: "Stack — Portfolio" },
-      {
-        property: "og:description",
-        content: "Portfolio stack.",
-      },
+      { title: STACK_TITLE },
+      { name: "description", content: STACK_DESCRIPTION },
+      { property: "og:title", content: STACK_TITLE },
+      { property: "og:description", content: STACK_OG_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonical("/stack") },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: assetUrl("/og/stack.png") },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: STACK_OG_IMAGE_ALT },
+      { name: "twitter:title", content: STACK_TITLE },
+      { name: "twitter:description", content: STACK_OG_DESCRIPTION },
+      { name: "twitter:image", content: assetUrl("/og/stack.png") },
+      { name: "twitter:image:alt", content: STACK_OG_IMAGE_ALT },
     ],
     links: [{ rel: "canonical", href: canonical("/stack") }],
     scripts: [{ type: "application/ld+json", children: serializeJsonLd(stackGraph()) }],
@@ -39,11 +46,6 @@ function StackPage() {
           Core Competencies
         </h2>
         <div className="col-span-12 lg:col-span-9">
-          {stackMatrix.length === 0 && (
-            <p className="text-[13px] leading-[1.65] text-muted-foreground">
-              Stack details are being prepared.
-            </p>
-          )}
           {stackMatrix.map((row, i) => (
             <div
               key={row.category}
