@@ -18,15 +18,15 @@ Source of truth for Plan 03. Validated against `docs/readme-github.md` and the l
 | Role / title | `mid-senior software architect and AI agent specialist` | [R] (confirmed in plan spec) |
 | Location | `Venezuela` | [R] |
 | Base stack line | `Venezuela. Laravel, React, TypeScript, Python.` | [R] |
-| Canonical email | `carloseur24@sonderbox.cloud` | [U] (overrides README's `carloseur24@gmail.com`) |
+| Canonical email | `carloseur24@sonderbox.cloud` | [U] (overrides the Gmail address listed in the README) |
 | GitHub handle | `carloseur24` | [R] profile URL + public work links |
 | GitHub URL | `https://github.com/carloseur24` | [R] / [D] URL form |
-| Canonical origin | `https://carlosuzt.com` | [U] (overrides README's `carlosuzt.me`; domain not yet configured; keep `VITE_SITE_URL` override) |
+| Canonical origin | `https://carlosuzt.com` | [U] (overrides the `.me` domain listed in the README; domain not yet configured; keep `VITE_SITE_URL` override) |
 | Positioning line | `You can hire ten developers and still not own the system.` | [R] |
 | Positioning line | `the glue nobody budgets for` | [R] (from full intro sentence below) |
 | Intro sentence | `I'm a mid-senior software architect and AI agent specialist. I build the glue nobody budgets for: the workflow that connects the ad, the bot, the panel, the database, and the person who has to close the sale.` | [R] |
 
-Do not carry over: `carloseur24@gmail.com`, `carlosuzt.me`, any legacy identity or persona from Plan 01. [U]
+Do not carry over: the README's Gmail address or `.me` domain, any legacy identity or persona from Plan 01. [U]
 
 ---
 
@@ -140,7 +140,7 @@ Paragraphs:
 - `If you need a template site by Friday, I'm not your guy. Plenty of people do that well.`
 - `If you need the system that decides whether Friday's launch survives the weekend, keep reading, and write to me.`
 
-README meta line: `Portfolio: carlosuzt.me — new landing in progress. Until then, this README is the portfolio.` — origin replaced with `https://carlosuzt.com` [U]; the "new landing in progress / README is the portfolio" meta remark is not reproduced on the live site and is replaced by the contact CTA [D, per content policy].
+README meta line: portfolio URL and "new landing in progress" remark — origin replaced with `https://carlosuzt.com` [U]; the "new landing in progress / README is the portfolio" meta remark is not reproduced on the live site and is replaced by the contact CTA [D, per content policy].
 
 ### 2.9 Contact CTA
 
@@ -289,10 +289,10 @@ Note: public-work entries use full external URLs rather than domains; the drawer
 | `flow` architecture/data-flow list | **Drop** | No README source |
 | `impact` metrics/production-impact list | **Drop** | No README metrics; only README summaries allowed |
 | Legacy case-study entries and names from old portfolio | **Drop** | Replaced by README systems/public work [U] |
-| `carloseur24@gmail.com` | **Drop** | Overridden by `carloseur24@sonderbox.cloud` [U] |
-| `carlosuzt.me` | **Drop** | Overridden by `https://carlosuzt.com` [U] |
+| README Gmail address | **Drop** | Overridden by `carloseur24@sonderbox.cloud` [U] |
+| README `.me` domain | **Drop** | Overridden by `https://carlosuzt.com` [U] |
 | "new landing in progress / this README is the portfolio" meta line | **Drop / replace** | Site is now the landing; contact CTA replaces it [D] |
-| Legacy persona, metrics, stack claims, placeholder copy ("Portfolio", "Content is being prepared", `example.invalid`, "Portfolio site.") | **Drop** | Plan 03 canonical replacement |
+| Legacy persona, metrics, stack claims, and Plan 01 neutral placeholder copy | **Drop** | Plan 03 canonical replacement |
 | Old portfolio link | **Not added** | README: "The old portfolio needs no link. It is the backlog." (sentence kept, no URL invented) |
 
 ---
@@ -303,7 +303,7 @@ Note: public-work entries use full external URLs rather than domains; the drawer
 | --- | --- | --- |
 | Name, role, location, base stack, positioning/hero, gap, services, AEO definition, SCAEM systems/domains/summaries, Sonderbox bullets, track-record rows, junior/four-years sentence, public work names/URLs/descriptions/stacks, stack categories, who-this-is-not-for copy, old-portfolio sentence | [R] README | Verified against live README 2026-12-15; whitespace-only diff |
 | Canonical email `carloseur24@sonderbox.cloud` | [U] | Overrides README Gmail |
-| Canonical origin `https://carlosuzt.com` | [U] | Overrides `carlosuzt.me`; pending DNS/config, `VITE_SITE_URL` override retained |
+| Canonical origin `https://carlosuzt.com` | [U] | Overrides the README `.me` domain; pending DNS/config, `VITE_SITE_URL` override retained |
 | Content policy (README-only, drop legacy deep-dives) | [U] | Plan spec |
 | Keep "Four years later" verbatim | [U] | Confirmed 2026-12-15 |
 | Keep "The old portfolio needs no link. It is the backlog." | [U] | Confirmed 2026-12-15 |
